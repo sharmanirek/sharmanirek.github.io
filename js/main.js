@@ -1,8 +1,13 @@
 (function () {
-  // Active nav link
-  var page = window.location.pathname.split('/').pop() || 'index.html';
+  // Active nav link. Compares resolved paths so it works from subfolders
+  // (blog/*.html links to ../blog.html). Anything under /blog/ counts as Blog.
+  var normalize = function (p) { return p.replace(/\/$/, '/index.html'); };
+  var here = normalize(window.location.pathname);
+  var inBlog = here.indexOf('/blog/') !== -1;
   document.querySelectorAll('.nav-links a').forEach(function (link) {
-    if (link.getAttribute('href') === page) {
+    if (link.hash) return; // in-page anchors like #contact
+    var target = normalize(link.pathname);
+    if (target === here || (inBlog && /\/blog\.html$/.test(target))) {
       link.classList.add('active');
     }
   });

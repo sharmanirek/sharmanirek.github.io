@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A Unified Theory of Fairness, Part 1: why AI discrimination is a real and present problem, and why we already have a framework to address it."
+    />
+    <title>What is this? &middot; Nirek Sharma</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/styles.css" />
+    <link rel="icon" type="image/png" href="../img/favicon.png" />
+  </head>
+
+  <body>
+    <nav>
+      <a href="../index.html" class="nav-brand">Nirek Sharma</a>
+      <div class="nav-links">
+        <a href="../journey.html">Journey</a>
+        <a href="../blog.html">Blog</a>
+        <a href="../offline.html">Offline</a>
+        <a href="../index.html#contact">Contact</a>
+      </div>
+    </nav>
+
+    <header class="page-head post-head">
+      <div class="container">
+        <div class="post-meta">
+          <time datetime="2026-12-02">December 2, 2026</time>
+          <span class="post-tag">A Unified Theory of Fairness &middot; Part 1</span>
+        </div>
+        <h1>What is this?</h1>
+      </div>
+    </header>
+
+    <article class="post-body">
+      <div class="container">
+        <p>
+          At this point in 2026, it&rsquo;s nearly impossible to avoid the near
+          constant drumbeat of AI hype. It&rsquo;s not really up to debate at
+          this point that Language Model (LM) based AI systems have great
+          practical value: increases in productivity, solving previously
+          unsolvable problems, etc. And in parallel, more and more attention is
+          being paid to the potential harms of AI systems&mdash; cybersecurity,
+          biohazards, and of course P(doom).
+        </p>
+        <p>
+          I genuinely feel like there&rsquo;s a lot of people&rsquo;s time and
+          energy being spent on high cost (existential) risks with uncertain
+          probabilities. I&rsquo;m not an expert in existential risks and
+          definitely don&rsquo;t want to minimize their importance or expected
+          value. But at the same time, I want to make sure the high probability
+          (i.e. certain), medium cost risks that aren&rsquo;t getting forgotten.
+          Specifically, discrimination, unfairness and differential
+          underperformance.
+        </p>
+        <p>
+          For as long as LMs have been around, we&rsquo;ve known that they have
+          the potential to produce biased outputs. Some
+          <a href="https://arxiv.org/abs/2406.03198" target="_blank" rel="noopener noreferrer">researchers will argue</a>
+          that it&rsquo;s actually impossible to make a LM that
+          <em>isn&rsquo;t</em> biased (and I wouldn&rsquo;t disagree). And with
+          more readily available LM-based AI systems, there&rsquo;s a net
+          increased risk of discrimination caused by AI. So as we build around
+          biased models, we can expect the resulting systems to be biased.
+        </p>
+        <p>
+          I want to start sharing some of what I&rsquo;m thinking about on this
+          issue re: governance and fairness. By the end of these posts, I hope
+          to have accomplished a couple things:
+        </p>
+        <ol>
+          <li>Highlight that AI discrimination is a real and present problem</li>
+          <li>
+            Show that we already have a working framework for how to approach
+            this problem
+          </li>
+          <li>
+            Practically extend the existing framework to applications in new
+            domains.
+          </li>
+        </ol>
+        <p>So let&rsquo;s first start with that first point.</p>
+
+        <h2>Why should we care about this?</h2>
+        <p>
+          Like any well-calibrated Machine Learning (ML) model, LM&rsquo;s will
+          reflect the biases present in their training data. If you have data
+          that reflects your best picture of the world and set out to train the
+          &ldquo;best&rdquo; ML model you can, then it&rsquo;s relatively easy
+          to show how that model will perpetuate and accentuate the biases in
+          the data.
+        </p>
+        <p>
+          Let&rsquo;s consider a toy example: imagine you are a lender and you
+          have a perfect model, an oracle, that will always be able to tell you
+          whether a person will default on a loan. And now assume that you have
+          two groups of applicants, members of demographic group A and B, who
+          have systemically different risk distributions. The data shows that on
+          average the members of demographic group B are riskier than those of
+          demographic group A. So if you build a perfect model and assign
+          decisions based on its outputs, it&rsquo;s very easy to see how rates
+          of decisions will be different between groups. And by some measures,
+          <a href="https://arxiv.org/abs/1808.00023" target="_blank" rel="noopener noreferrer">this is unfair</a>.
+        </p>
+        <figure>
+          <img
+            src="img/what-is-this-oracle.png"
+            alt="Chart titled 'Differences in distributions yields differences in decisions'. Two overlapping risk distributions share one decision threshold near 16% risk: group A (blue, centered near 12%) has an approval rate P(D | A) = 0.7, while group B (orange, centered near 20%) has P(D | B) = 0.25."
+            width="2048"
+            height="1192"
+            loading="lazy"
+          />
+        </figure>
+        <p>
+          Ok now back to our motivating example: if the leading labs are to be
+          believed, the training corpus of LM&rsquo;s reflects our best
+          understanding of reality. And in reality, there are biases and
+          stereotypes of minority demographic groups, so if these models get
+          better at predicting the desired distribution of tokens, they by
+          design <em>should</em> reflect the underlying biases of their training
+          distribution. It&rsquo;s an inevitability.
+        </p>
+        <p>
+          And of course we&rsquo;ve already seen this empirically in the
+          burgeoning body of literature about how LM&rsquo;s are biased: they
+          perpetuate and amplify historical stereotypes about minority groups.
+          Sometimes they do this
+          <a href="https://www.nature.com/articles/s41586-024-07856-5" target="_blank" rel="noopener noreferrer">even more than in history</a>!
+          I&rsquo;ll probably write a more detailed post about this in the
+          future, but the curious reader should probably start
+          <a href="https://arxiv.org/abs/2309.00770" target="_blank" rel="noopener noreferrer">here</a>
+          or
+          <a href="https://arxiv.org/abs/2406.03198" target="_blank" rel="noopener noreferrer">here</a>.
+        </p>
+        <p>
+          The key issue for me is that we&rsquo;re now taking these highly
+          capable LM&rsquo;s and throwing them at a <em>wide range</em> of
+          problems, many of them with consequential outcomes and decisions.
+          These LM-based systems have real agency and will continue to
+          perpetuate their biases through their treatment of minority
+          demographic groups. The vectors through which this appears will
+          depend on the application of the LM-system but we&rsquo;ve already
+          started to see
+          <a href="https://facctconference.org/static/docs/facct2025-206archivalpdfs/facct2025-final986-acmpaginated.pdf" target="_blank" rel="noopener noreferrer">some early reports</a>
+          of misalignment for minority demographic groups.
+        </p>
+        <p>
+          It doesn&rsquo;t take a lot of imagination to see why this matters
+          and how this can very easily get out of control very quickly: AI
+          systems are trained to reflect the current state of the world, and
+          the current state of the world has biases and inequities. Then, as we
+          give AI systems increasing power to take actions, their actions will
+          perpetuate these biases into the future. And ultimately, the next
+          generation of models will reflect the future state of reality
+          completing this positive feedback loop of increasing biases.
+        </p>
+        <p>
+          Thankfully, we already have a framework that we can apply to this type
+          of problem.
+        </p>
+
+        <h2>What does this guy know?</h2>
+        <p>
+          I, by no means, am an expert in all things alignment and safety, but
+          <a href="../journey.html">I have spent</a> a number of years
+          practically working on technical solutions to AI fairness problems.
+          For the last 5+ years, I&rsquo;ve worked at a fintech company that
+          issues loans using an AI powered underwriting system. It&rsquo;s a
+          textbook example of the type of problem that ML models have been good
+          at solving for years: lots of well structured tabular data + your
+          standard set of estimators will get you pretty far.
+        </p>
+        <p>
+          It&rsquo;s also provided a very interesting proving ground for how we
+          see the below flywheel in action: there are historical inequities in
+          credit data (the results of redlining and systems of oppression), ML
+          models reflect that by predicting &ldquo;true&rdquo; credit risk,
+          decisions are issued based on the outputs of those ML models which
+          amplify the differences between groups, and then those decisions get
+          re-incorporated into the next iteration&rsquo;s credit data.
+        </p>
+        <figure class="post-wide">
+          <img
+            src="img/what-is-this-flywheel.png"
+            alt="Feedback loop diagram: Training Data (reflects the real world, including biases and historical inequities) feeds ML Models (a perfectly calibrated model learns and reflects the training data), which feed a Decision System (treats users according to model predictions, at best reflecting current biases and at worst accentuating them), producing Real world outcomes (benefits, harms and resources unequally distributed among groups). A dashed arrow returns from outcomes to training data: AI-driven outcomes and inequities are reincorporated in future training data."
+            width="1629"
+            height="749"
+            loading="lazy"
+          />
+        </figure>
+        <p>
+          Thankfully, there are
+          <a href="https://www.justice.gov/crt/equal-credit-opportunity-act-3" target="_blank" rel="noopener noreferrer">fair lending laws</a>
+          in place that require that we construct policies and technical
+          solutions to break that flywheel. This has put us right at the
+          intersection of AI and regulation and is exactly what I hope to
+          highlight through these posts: just because LM-based systems are new
+          and are being applied in a wide range of domains, we can still apply
+          the same principles that we currently use for &ldquo;traditional&rdquo;
+          ML-based systems to minimize discrimination and unfairness. We&rsquo;ve
+          been solving this problem for years and it seems
+          <a href="https://darioamodei.com/post/we-must-pace-the-frontier" target="_blank" rel="noopener noreferrer">topical now</a>
+          (and
+          <a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2" target="_blank" rel="noopener noreferrer">even more</a>
+          since I originally drafted this) to start sharing this if we are
+          serious about trying to minimize the harms that can potentially be
+          caused by these systems.
+        </p>
+        <p>
+          From here I&rsquo;ll go into a brief discussion on what fairness looks
+          like in a traditional ML-based system and then how that relates to
+          LM-based systems. Stay tuned.
+        </p>
+
+        <div class="post-foot">
+          <a href="../blog.html" class="arrow-link post-foot-prev"
+            >&larr; All posts</a
+          >
+          <a
+            href="https://nireksharma.substack.com/subscribe"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary post-foot-sub"
+            >Subscribe on Substack</a
+          >
+          <!-- Next post slot. When Part 2 is up, replace this span with:
+               <a href="next-slug.html" class="arrow-link post-foot-next">Next: Title &rarr;</a> -->
+          <span class="post-foot-next" aria-hidden="true"></span>
+        </div>
+      </div>
+    </article>
+
+    <footer>
+      <div class="container">
+        <p>&copy; 2026 Nirek Sharma &middot; sharmanirek [at] gmail.com</p>
+      </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+  </body>
+</html>

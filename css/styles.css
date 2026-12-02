@@ -206,6 +206,14 @@ nav.nav-transparent .nav-links a.active {
   margin-bottom: 2.75rem;
 }
 
+.hero .tagline a {
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.hero .tagline a:hover { color: #fff; }
+
 .cta-row {
   display: flex;
   gap: 1rem;
@@ -801,6 +809,19 @@ nav.nav-transparent .nav-links a.active {
   letter-spacing: 0.08em;
 }
 
+.disclaimer {
+  margin-top: 4rem;
+}
+
+.disclaimer .overline { margin-bottom: 0.75rem; }
+
+.disclaimer p {
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: var(--muted);
+  max-width: 560px;
+}
+
 /* ===========================
    BLOG — post (blog/*.html)
 =========================== */
@@ -963,6 +984,7 @@ footer a:hover { color: var(--text); }
   .lightbox-nav { font-size: 2.5rem; padding: 0 0.5rem; }
 }
 
-#bio {
+#bio,
+#posts {
   scroll-margin-top: var(--nav-h);
 }

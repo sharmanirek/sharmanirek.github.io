@@ -1,8 +1,13 @@
 (function () {
-  // Active nav link
-  var page = window.location.pathname.split('/').pop() || 'index.html';
+  // Active nav link. Compares resolved paths so it works from subfolders
+  // (blog/*.html links to ../blog.html). Anything under /blog/ counts as Blog.
+  var normalize = function (p) { return p.replace(/\/$/, '/index.html'); };
+  var here = normalize(window.location.pathname);
+  var inBlog = here.indexOf('/blog/') !== -1;
   document.querySelectorAll('.nav-links a').forEach(function (link) {
-    if (link.getAttribute('href') === page) {
+    if (link.hash) return; // in-page anchors like #contact
+    var target = normalize(link.pathname);
+    if (target === here || (inBlog && /\/blog\.html$/.test(target))) {
       link.classList.add('active');
     }
   });
@@ -29,6 +34,42 @@
       } else {
         nav.classList.add('nav-transparent');
       }
+    });
+  }
+
+  // Gallery lightbox
+  var box = document.getElementById('lightbox');
+  var items = document.querySelectorAll('.gallery-item');
+  if (box && items.length) {
+    var boxImg = box.querySelector('img');
+    var idx = 0;
+    var show = function (i) {
+      idx = (i + items.length) % items.length;
+      var src = items[idx].querySelector('img');
+      boxImg.src = src.src;
+      boxImg.alt = src.alt;
+    };
+    var open = function (i) {
+      show(i);
+      box.hidden = false;
+      document.body.style.overflow = 'hidden';
+    };
+    var close = function () {
+      box.hidden = true;
+      document.body.style.overflow = '';
+    };
+    items.forEach(function (el, i) {
+      el.addEventListener('click', function () { open(i); });
+    });
+    box.querySelector('.lightbox-close').addEventListener('click', close);
+    box.querySelector('.lightbox-prev').addEventListener('click', function (e) { e.stopPropagation(); show(idx - 1); });
+    box.querySelector('.lightbox-next').addEventListener('click', function (e) { e.stopPropagation(); show(idx + 1); });
+    box.addEventListener('click', function (e) { if (e.target === box || e.target === boxImg) close(); });
+    document.addEventListener('keydown', function (e) {
+      if (box.hidden) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') show(idx - 1);
+      if (e.key === 'ArrowRight') show(idx + 1);
     });
   }
 })();

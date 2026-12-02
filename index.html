@@ -1,147 +1,238 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Nirek Sharma — Staff Research Scientist working on machine learning fairness at Upstart."
+    />
+    <title>Nirek Sharma</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="icon" type="image/png" href="img/favicon.png" />
+  </head>
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description"
-    content="Nirek Sharma — Senior Research Scientist working on machine learning fairness at Upstart.">
-  <title>Nirek Sharma</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="icon" type="image/png" href="img/favicon.png">
-</head>
-
-<body>
-
-  <nav>
-    <a href="index.html" class="nav-brand">Nirek Sharma</a>
-    <div class="nav-links">
-      <a href="journey.html">Journey</a>
-      <a href="offline.html">Offline</a>
-      <a href="mailto:sharmanirek@gmail.com">Contact</a>
-    </div>
-  </nav>
-
-  <main>
-    <!-- Hero with photo carousel -->
-    <section class="hero">
-      <div class="hero-bg">
-        <div class="hero-slide active" style="background-image: url('img/bridge-surfers.jpg')"></div>
-        <div class="hero-slide" style="background-image: url('img/cliff-beach.jpg')"></div>
-        <div class="hero-slide" style="background-image: url('img/yosemite.jpg')"></div>
-        <div class="hero-slide" style="background-image: url('img/mountain-peak.jpg')"></div>
-        <div class="hero-slide" style="background-image: url('img/beach-sea-stacks.jpg')"></div>
+  <body>
+    <nav>
+      <a href="index.html" class="nav-brand">Nirek Sharma</a>
+      <div class="nav-links">
+        <a href="blog.html">Blog</a>
+        <a href="journey.html">My Journey</a>
+        <a href="offline.html">Offline</a>
+        <a href="index.html#contact">Contact</a>
       </div>
-      <div class="hero-overlay"></div>
-      <div class="hero-inner">
-        <p class="eyebrow">Hello, I'm</p>
-        <h1>Nirek Sharma</h1>
-        <p class="subtitle">ML Fairness @ Upstart</p>
-        <p class="tagline">I research how to make machine learning systems fair and equitable.
-        </p>
-        <div class="cta-row">
-          <a href="journey.html" class="btn-primary">My Journey</a>
+    </nav>
+
+    <main>
+      <!-- Hero with photo carousel -->
+      <section class="hero">
+        <div class="hero-bg">
+          <div
+            class="hero-slide active"
+            style="background-image: url(&quot;img/bridge-surfers.jpg&quot;)"
+          ></div>
+          <div
+            class="hero-slide"
+            style="background-image: url(&quot;img/cliff-beach.jpg&quot;)"
+          ></div>
+          <div
+            class="hero-slide"
+            style="background-image: url(&quot;img/yosemite.jpg&quot;)"
+          ></div>
+          <div
+            class="hero-slide"
+            style="background-image: url(&quot;img/mountain-peak.jpg&quot;)"
+          ></div>
+          <div
+            class="hero-slide"
+            style="background-image: url(&quot;img/beach-sea-stacks.jpg&quot;)"
+          ></div>
         </div>
-      </div>
-    </section>
-
-    <!-- Bio -->
-    <section class="section-about">
-      <div class="container">
-        <div class="bio-wrap">
-          <img src="img/headshot.jpg" alt="Portrait of Nirek Sharma" class="bio-photo">
-          <div class="bio">
-            <p>I'm a research scientist at Upstart where I focus on Machine Learning Fairness. I work on detecting and
-              mitigating disparate treatments and impacts of ML models on protected groups.</p>
-            <p>My career has been spent working on ML systems to solve problems that help people. But as these models
-              have become more capable, I've become more passionate about addressing the unintended effects of ML
-              models. </p>
+        <div class="hero-overlay"></div>
+        <div class="hero-inner">
+          <p class="eyebrow">Hey, I'm</p>
+          <h1>Nirek Sharma</h1>
+          <p class="subtitle">ML & AI Fairness @ Upstart</p>
+          <p class="tagline">
+            I'm working on ways to make AI systems more fair and equitable.
+          </p>
+          <div class="cta-row">
+            <a href="#bio" class="btn-primary">About Me</a>
+            <a href="blog.html" class="btn-ghost">What I'm thinking about</a>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Recent Research -->
-    <section class="section-highlight">
-      <div class="container">
-        <span class="overline">Highlighted Work</span>
-        <h2>A Feature-Level Adjuster to Debias Proxy Features</h2>
-        <p>A first of its kind technique to mitigate disparate treatmenet risk in ML models. Developed and applied at
-          Upstart, abstract available below</p>
-        <a href="files/debiaser_abstract.pdf" target="_blank" rel="noopener" class="arrow-link">Read the abstract
-          &rarr;</a>
-
-        <div class="highlight-divider"></div>
-
-        <h2>Algorithmic Debiasing via Post-Processing</h2>
-        <p>A novel technique for algorithmically debiasing general ML models — developed at Upstart and applied to core
-          underwriting systems. Published on arXiv, 2025.</p>
-        <a href="https://arxiv.org/abs/2504.16238" target="_blank" rel="noopener noreferrer" class="arrow-link">Read the
-          paper &rarr;</a>
-      </div>
-    </section>
-
-    <!-- Publications -->
-    <section class="section-about">
-      <div class="container">
-        <div class="subsec">
-          <span class="overline">Previous Research</span>
-          <ul class="pub-list">
-            <li class="pub-item">
-              <a href="https://arxiv.org/abs/2504.16238" target="_blank" rel="noopener noreferrer"
-                class="pub-title">Algorithmic Debiasing via Post-Processing</a>
-              <span class="pub-meta">arXiv &middot; 2025</span>
-            </li>
-            <li class="pub-item">
-              <a href="https://doi.org/10.1016/j.obhdp.2021.02.003" target="_blank" rel="noopener noreferrer"
-                class="pub-title">Same Data, Different Conclusions: Radical Dispersion in Empirical Results When
-                Independent Analysts Operationalize and Test the Same Hypothesis</a>
-              <span class="pub-meta">Organizational Behavior and Human Decision Processes &middot; 2021</span>
-            </li>
-            <li class="pub-item">
-              <a href="files/HIV_stability.pdf" target="_blank" rel="noopener" class="pub-title">Model for HIV/AIDS
-                Incorporating Pre- and Post-Exposure Treatments &amp; Reproduction Number Derivation</a>
-              <span class="pub-meta">Washington University in St. Louis &middot; 2019</span>
-            </li>
-            <li class="pub-item">
-              <a href="https://www.researchgate.net/publication/314126961_Abstract_A83_Development_of_a_New_Inter-Institutional_Partnership_to_Assess_Health_Literacy_Disparities_in_the_Context_of_Kidney_Cancer_and_Smoking"
-                target="_blank" rel="noopener noreferrer" class="pub-title">Development of a New Inter-Institutional
-                Partnership to Assess Health Literacy Disparities in the Context of Kidney Cancer and Smoking</a>
-              <span class="pub-meta">Cancer Epidemiology, Biomarkers & Prevention &middot; 2017</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section class="section-about">
-      <div class="container">
-
-        <div class="subsec">
-          <span class="overline">Get in Touch</span>
-          <div class="contact-links">
-            <a href="mailto:sharmanirek@gmail.com" class="arrow-link">sharmanirek@gmail.com &rarr;</a>
-            <a href="https://www.linkedin.com/in/sharmanirek/" target="_blank" rel="noopener noreferrer"
-              class="arrow-link">LinkedIn &rarr;</a>
+      <!-- Bio -->
+      <section class="section-about" id="bio">
+        <div class="container">
+          <div class="bio-wrap">
+            <img
+              src="img/headshot.jpg"
+              alt="Portrait of Nirek Sharma"
+              class="bio-photo"
+            />
+            <div class="bio">
+              <p>
+                I'm a scientist at Upstart where my work focuses on detecting
+                and mitigating potential fairness disparities caused by AI
+                systems.
+              </p>
+              <p>
+                Generally, my career has been spent studying and building ML
+                systems to solve problems and help people. But as these models
+                have become more capable, I've come to realize that I need to be
+                working on trying to make sure these systems do what we want.
+                Recently, I've become focused on trying to prevent
+                discrimination perpetuated AI systems.
+              </p>
+            </div>
           </div>
         </div>
+      </section>
+
+      <!-- Recent Research -->
+      <section class="section-highlight">
+        <div class="container">
+          <span class="overline">Highlighted Work</span>
+          <h2>A Feature-Level Adjuster to Debias Proxy Features</h2>
+          <p>
+            We introduce a novel framework to detect features that may act as
+            proxies for demographic group membership and a technique reduce the
+            proxy capacity while maintaining predictive signal. Patent pending,
+            preprint available on arXiv, 2026.
+          </p>
+          <a
+            href="https://arxiv.org/abs/2611.25327"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="arrow-link"
+            >Read the paper &rarr;</a
+          >
+
+          <div class="highlight-divider"></div>
+
+          <h2>Algorithmic Debiasing via Post-Processing</h2>
+          <p>
+            We propose a novel technique for algorithmically debiasing general
+            ML models — developed at Upstart and applied to core underwriting
+            systems. Published on arXiv, 2025.
+          </p>
+          <a
+            href="https://arxiv.org/abs/2504.16238"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="arrow-link"
+            >Read the paper &rarr;</a
+          >
+        </div>
+      </section>
+
+      <!-- Publications -->
+      <section class="section-about">
+        <div class="container">
+          <div class="subsec">
+            <span class="overline">Previous Work</span>
+            <ul class="pub-list">
+              <li class="pub-item">
+                <span>
+                  <a
+                    href="https://scholar.google.com/citations?hl=en&user=Fv8f6hcAAAAJ"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="pub-title"
+                    >Google Scholar</a
+                  >
+                  &middot;
+                  <a
+                    href="https://www.alphaxiv.org/@nirek-sharma"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="pub-title"
+                    >AlphaXiv</a
+                  >
+                </span>
+              </li>
+              <li class="pub-item">
+                <a
+                  href="https://doi.org/10.1016/j.obhdp.2021.02.003"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="pub-title"
+                  >Same Data, Different Conclusions: Radical Dispersion in
+                  Empirical Results When Independent Analysts Operationalize and
+                  Test the Same Hypothesis</a
+                >
+                <span class="pub-meta"
+                  >Organizational Behavior and Human Decision Processes &middot;
+                  2021</span
+                >
+              </li>
+              <li class="pub-item">
+                <a
+                  href="files/HIV_stability.pdf"
+                  target="_blank"
+                  rel="noopener"
+                  class="pub-title"
+                  >Model for HIV/AIDS Incorporating Pre- and Post-Exposure
+                  Treatments &amp; Reproduction Number Derivation</a
+                >
+                <span class="pub-meta"
+                  >Washington University in St. Louis &middot; 2019</span
+                >
+              </li>
+              <li class="pub-item">
+                <a
+                  href="https://www.researchgate.net/publication/314126961_Abstract_A83_Development_of_a_New_Inter-Institutional_Partnership_to_Assess_Health_Literacy_Disparities_in_the_Context_of_Kidney_Cancer_and_Smoking"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="pub-title"
+                  >Development of a New Inter-Institutional Partnership to
+                  Assess Health Literacy Disparities in the Context of Kidney
+                  Cancer and Smoking</a
+                >
+                <span class="pub-meta"
+                  >Cancer Epidemiology, Biomarkers & Prevention &middot;
+                  2017</span
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="section-about" id="contact">
+        <div class="container">
+          <div class="subsec">
+            <span class="overline">Get in Touch</span>
+            <div class="contact-links">
+              <span class="contact-email">sharmanirek [at] gmail.com</span>
+              <a
+                href="https://www.linkedin.com/in/sharmanirek/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="arrow-link"
+                >LinkedIn &rarr;</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p>&copy; 2026 Nirek Sharma &middot; sharmanirek [at] gmail.com</p>
       </div>
-    </section>
-  </main>
+    </footer>
 
-  <footer>
-    <div class="container">
-      <p>&copy; 2026 Nirek Sharma &middot; <a href="mailto:sharmanirek@gmail.com">sharmanirek@gmail.com</a></p>
-    </div>
-  </footer>
-
-  <script src="js/main.js"></script>
-</body>
-
+    <script src="js/main.js"></script>
+  </body>
 </html>

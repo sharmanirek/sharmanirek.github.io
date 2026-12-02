@@ -1,2 +1,5 @@
 .DS_Store
 CLAUDE.md
+.vscode
+.prettierrc
+.claude

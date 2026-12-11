@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A Unified Theory of Fairness, Part 2: fair lending law already gives us three questions to ask of any AI model, and we can start asking them of language models today."
+    />
+    <title>How We've Already Been Building Regulated AI &middot; Nirek Sharma</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/styles.css" />
+    <link rel="icon" type="image/png" href="../img/favicon.png" />
+  </head>
+
+  <body>
+    <nav>
+      <a href="../index.html" class="nav-brand">Nirek Sharma</a>
+      <div class="nav-links">
+        <a href="../blog.html">Blog</a>
+        <a href="../journey.html">My Journey</a>
+        <a href="../offline.html">Offline</a>
+        <a href="../index.html#contact">Contact</a>
+      </div>
+    </nav>
+
+    <header class="page-head post-head">
+      <div class="container">
+        <div class="post-meta">
+          <time datetime="2026-12-11">December 11, 2026</time>
+          <span class="post-tag">A Unified Theory of Fairness &middot; Part 2</span>
+        </div>
+        <h1>How We've Already Been Building Regulated AI</h1>
+      </div>
+    </header>
+
+    <article class="post-body">
+      <div class="container">
+        <p>The discussion around &ldquo;how to regulate AI&rdquo; is nothing new, but I feel like it's reached a fever pitch recently. With how capable Language Model (LM) systems have become, we're now at a crossroads: the frontier labs are <a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2#proposed-principles-for-ai-legislation" target="_blank" rel="noopener noreferrer">calling loudly</a> for general AI regulations, and just as loudly people are <a href="https://x.com/ylecun/status/1718670073391378694?a=XNo-exO-Gjl1shq5kOQ&amp;s=20" target="_blank" rel="noopener noreferrer">pointing out</a> that those calls look a lot like regulatory capture and may be misguided.</p>
+        <p>All the while, I've been thinking to myself, &ldquo;Hold on, I <a href="../journey.html">do AI research</a>. In industry. And am closely regulated. We can, and to a certain extent do already, regulate AI, right?&rdquo; And turns out I'm not the only one <a href="https://www.nytimes.com/2026/12/02/opinion/ai-terrorism-boko-haram.html" target="_blank" rel="noopener noreferrer">who's been thinking</a> things like this. My thoughts have been evolving, but generally I feel like there are a lot of parallels between the calls for AI regulation on LM systems and laws currently on the books. Certainly, updated regulations would help, but I want to start taking a look at how we've already been building AI systems under the current regulations and what we can take away from that.</p>
+        <p>First, let me briefly go over <em>what</em> the legislation I work with aims to accomplish, and then <em>how</em> we build AI systems with that.</p>
+        <h2>What's being regulated?</h2>
+        <p>For context, for almost 6 years, I've worked at a fintech company that underwrites loans using ML models. As a result, we're subjected to fair lending laws, mostly the Equal Credit Opportunity Act (<a href="https://www.justice.gov/crt/equal-credit-opportunity-act-3" target="_blank" rel="noopener noreferrer">ECOA</a>) and Fair Housing Act (<a href="https://www.hud.gov/helping-americans/fair-housing-act-overview" target="_blank" rel="noopener noreferrer">FHA</a>). A <a href="https://openbanker.beehiiv.com/p/algorithmicfairness" target="_blank" rel="noopener noreferrer">deep analysis</a> on the philosophy of fair lending is best left to the lawyers, but to briefly summarize (not legal advice etc!), there are two types of discrimination that are outlawed in lending:</p>
+        <ol>
+          <li><strong>Disparate Treatment</strong>: a lender treats individuals differently on the basis of a protected class (i.e. gender, age, race). The spirit of this is that you can't use demographic information to issue decisions, plain and simple.</li>
+          <li><strong>Disparate Impact</strong>: a lender uses a facially neutral decision process to produce disproportionate outcomes between demographic groups. The spirit of this is that even if you use a neutral policy (i.e. model), you still can't refuse to give out loans to one group more than another. Also pretty simple.</li>
+        </ol>
+        <p>So the basics are relatively simple: we can't use demographic information as inputs into our model, and we can't disproportionately harm members of a demographic group with our model. The nuance then comes from building a system that complies with that.</p>
+        <h2>How do we make an AI system work with that?</h2>
+        <p>As <a href="what-is-this.html">I highlighted previously</a>, it's more or less inevitable that a performant ML model will have problems with fairness. And we've known this for a while: for as long as people have been using Machine Learning (ML) models to help with decision making, fairness concerns have been front and center.</p>
+        <p>But practically speaking, traditional &ldquo;ML Fairness&rdquo; can be pretty difficult to work on. And because people have been thinking about this for so long, there <a href="https://arxiv.org/pdf/1810.01943" target="_blank" rel="noopener noreferrer">are all sorts</a> of competing definitions and methods that all claim to make the underlying model <em><strong>fair</strong></em>. But when you really get into it, a lot of these definitions can be <a href="https://arxiv.org/pdf/1808.00023" target="_blank" rel="noopener noreferrer">understood as mutually incompatible</a>, and even more mind boggling to me is that some methods that claim to improve fairness are straight up illegal (probably, not legal advice, my own opinion etc)! For example, some methods suggest using demographic information to try to equalize outcomes between groups, but the expressed use of demographic information is against disparate treatment legislation! All of this is to say, there's a gap between the academic research on ML Fairness and what practitioners like me need to actually do their job.</p>
+        <p><em>&ldquo;Ok, well that sucks, we live in the real world. What do we do about that?&rdquo;</em></p>
+        <p>For me, the best way to make progress is to ground my thinking on the material concerns of the legislation. It's kind of like a first principles approach to fairness. I think of working on fairness like a series of successive questions:</p>
+        <figure class="post-wide">
+          <img src="img/how-weve-already-been-building-regulated-three-questions.png" alt="Flowchart of three questions asked in sequence, each leading to the next: Q1: Does the model use demographic information? then Q2: Does the model work equally by group? then Q3: Do outcomes vary by group?" width="1080" height="535" loading="lazy" />
+        </figure>
+        <p>And then we try to quantitatively answer each of those questions. If the answer to any of those questions is <em>yes</em>, we need to figure out what to do about it.</p>
+        <ol>
+          <li><em>Does the model use demographic information?</em> This is basically the concern of disparate treatment.<ol>
+          <li><em>How do we answer this? </em>This is a surprisingly nuanced question because of <a href="https://facctconference.org/static/papers24/facct24-125.pdf" target="_blank" rel="noopener noreferrer">proxy discrimination</a>. We basically try to estimate the <em>ability to reconstruct </em>group membership as a function of a model's input(s). This usually happens offline when using structured data, but there is a world where this happens online if one were to use unstructured (i.e. text) data.</li>
+          <li><em>What do you do about it? </em>The naive approach would be just to throw out data that reveals group membership. But that incurs (sometimes unacceptably) a degradation of quality&mdash; so we <a href="https://arxiv.org/abs/2611.25327" target="_blank" rel="noopener noreferrer">just proposed</a> a framework to adjust inputs without destroying their utility.</li>
+        </ol></li>
+          <li><em>Does the model work equally by group?</em> This is a logical extension of disparate impact.<ol>
+          <li><em>How do you answer this? </em>Again, this is relatively straightforward, as long as you are able to assess your model's performance in <em>some way</em> (i.e. calibration vs. labels, or performance on a benchmark). Just group by demographic class and assess performance.</li>
+          <li><em>What do you do about it? </em>Similar to the point above, there's a lot of discussion about how to improve underperformance or miscalibration by group&mdash; we ended up developing <a href="https://arxiv.org/abs/2504.16238" target="_blank" rel="noopener noreferrer">our own solution</a> for this (basically a post-training procedure to correct underperformance subject to constraints). The goal is basically to try to avoid the degenerate solution (equalizing performance by making the model suck for everyone).</li>
+        </ol></li>
+          <li><em>Do outcomes vary by group? </em>This is a primary concern of disparate impact.<ol>
+          <li><em>How do you answer this? </em>This is relatively straightforward&mdash; you just need to calculate an Adverse Impact Ratio between demographic groups: if the model is used to allocate decisions, do certain demographic groups get more bad (adverse) decisions?</li>
+          <li><em>What do you do about it? </em>This is slightly less straightforward: in lending, the field has gravitated towards trying to find a Less Discriminatory Alternative (LDA) model, but how to do that is somewhat ambiguous (and the subject of a <em>lot</em> of academic literature, some of which <a href="https://arxiv.org/pdf/1801.07593" target="_blank" rel="noopener noreferrer">is helpful</a>, a lot isn't). The goal here is to basically try to find a way of <em>improving</em> the fairness of your model without destroying its performance. This is really tricky and you'll often end up having to find a balance between fairness &amp; accuracy. Where that balance sits is best left up to an external model governance (or compliance) team.</li>
+        </ol></li>
+        </ol>
+        <figure>
+          <img src="img/how-weve-already-been-building-regulated-fairness-framework.png" alt="Diagram mapping the three questions onto an ML pipeline: Input Space X feeds ML Model f(X), which produces Prediction Y&#x27;, which drives Decision D. Under a Disparate Treatment box, Demographic Group Membership (Z) points at the inputs with Q1: &quot;Does the model use demographic info?&quot; Under a Disparate Impact box, the prediction links to Q2: Does the model work equally by group?, tested as P(Y | Y&#x27;, Z = 1) = P(Y | Y&#x27;, Z = 0), and the decision links to Q3: &quot;Do outcomes vary by group?&quot;, tested as P(D | Z = 0) = P(D | Z = 1)." width="1384" height="815" loading="lazy" />
+        </figure>
+        <p>A lot of folks have thrown around the idea of &ldquo;incentive alignment&rdquo; with respect to AI safety, and in my opinion, that's been critical for us to actually build an AI system that meets the moment <em>and</em> satisfies regulations. The team that's building the AI model <em>cannot</em> be the same as the one asking those questions: there <em>needs</em> to be an independently aligned team (my dear colleagues from Legal &amp; Compliance) that determines whether the answers to the the &ldquo;<em>What do you do about it?&rdquo;</em> questions are sufficient. The model building team is intrinsically motivated to maximize performance and the L&amp;C team is intrinsically motivated to minimize the probability of getting sued (to be a bit blunt). It's only been possible to build a regulated AI system if both teams are on equal footing.</p>
+        <h2>What do we take away from this?</h2>
+        <p><em>&ldquo;Ok Nirek, that's all fine and well in your (relatively contained) world of lending, but how do we use this for AI discrimination more generally??&rdquo;</em></p>
+        <p>If you, like me, are worried about discrimination by LM-based systems, extending this framework from lending to frontier models should be relatively clear: ask those three questions of your model! We really don't need to wait for the case law to catch up to start regulating the fairness of LM-based systems.</p>
+        <p>The challenge that I see is understanding the context in which the LM system exists, because that context will determine if those questions even make sense. For example, some LM-systems are used in decision making (i.e. resume screening) so asking the third question makes sense, but some aren't (i.e. coding systems) so it doesn't. But in both of those contexts, we can ask the first and second questions! And that's really important so we can start having an idea of how discrimination appears in those contexts.</p>
+        <p>In asking these questions of LM systems, we'll uncover new ways that they perpetuate discrimination: just because traditional measures <a href="https://arxiv.org/pdf/2406.03198" target="_blank" rel="noopener noreferrer">may have to change</a>, doesn't mean the problem doesn't exist and isn't worth addressing. As soon as we start asking seriously how discrimination appears, we can start designing a framework to figure out what to do about it.</p>
+        <p>In the next post, I want to share an example of that: I've been working on a project that shows how we can take this approach to address one possible avenue of LM-based discrimination, <a href="https://arxiv.org/abs/2410.11005" target="_blank" rel="noopener noreferrer">dialect-based underperformance</a>.</p>
+
+        <div class="post-foot">
+          <a href="../blog.html" class="arrow-link post-foot-prev"
+            >&larr; All posts</a
+          >
+          <a
+            href="https://nireksharma.substack.com/subscribe"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary post-foot-sub"
+            >Subscribe on Substack</a
+          >
+          <!-- Next post slot. When the next post is up, replace this span with:
+               <a href="next-slug.html" class="arrow-link post-foot-next">Next: Title &rarr;</a> -->
+          <span class="post-foot-next" aria-hidden="true"></span>
+        </div>
+      </div>
+    </article>
+
+    <footer>
+      <div class="container">
+        <p>&copy; 2026 Nirek Sharma &middot; sharmanirek [at] gmail.com</p>
+      </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+  </body>
+</html>
